@@ -1,0 +1,46 @@
+camera:
+  source: 0
+  resolution: [1280, 720]
+  frame_skip: 3
+
+detection:
+  model: "yolo11m.pt"
+  confidence_threshold: 0.5
+  target_classes: ["person", "suitcase", "backpack", "handbag"]
+  device: "cuda"
+
+zones:
+  porch: [[0.1, 0.3], [0.9, 0.3], [0.9, 0.95], [0.1, 0.95]]
+  door: [[0.3, 0.2], [0.7, 0.2], [0.7, 0.5], [0.3, 0.5]]
+  package: [[0.2, 0.7], [0.8, 0.7], [0.8, 0.95], [0.2, 0.95]]
+
+events:
+  visitor_linger_seconds: 20
+  visitor_detect_seconds: 2
+  package_confirm_frames: 10
+  cooldown_seconds: 30
+  visitor_lingering_cooldown_seconds: 60
+  package_recent_person_seconds: 10
+  package_removed_seconds: 5
+  track_max_absent_frames: 15
+
+llm:
+  provider: "openrouter"
+  model: "anthropic/claude-sonnet-4-20250514"
+  api_base: "https://openrouter.ai/api/v1"
+  api_key_env: "OPENROUTER_API_KEY"
+  max_tokens: 80
+  temperature: 0.8
+
+tts:
+  engine: "piper"
+  voice: "en_US-lessac-medium"
+  output_device: "default"
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+
+logging:
+  level: "INFO"
+  file: "logs/doorman.log"
